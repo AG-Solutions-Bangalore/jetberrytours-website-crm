@@ -69,29 +69,31 @@ export function DeparturesDeck() {
               onPointerLeave={tilt.onPointerLeave}
               className="group relative block h-[440px] overflow-hidden rounded-[20px] border-4 border-cream-border bg-[#082620] text-white no-underline shadow-[0_35px_38px_-12px_#29140580] transition-all duration-500 [transform-style:preserve-3d] lg:h-[488px] lg:first:[transform:rotateY(23deg)_rotateZ(-5deg)_translateX(17px)] lg:nth-2:z-[2] lg:nth-2:[transform:translateZ(74px)] lg:last:[transform:rotateY(-23deg)_rotateZ(5deg)_translateX(-17px)] lg:hover:z-10 lg:hover:[transform:translateZ(120px)_rotateX(4deg)]"
             >
-              <div className="atlas-sprite-box relative h-full w-full overflow-hidden">
+              <div className="atlas-sprite-box absolute inset-0 overflow-hidden rounded-[16px] [clip-path:inset(0_round_16px)] [transform:translateZ(0)]">
                 <SpriteImage
                   src={item.photo.src}
                   quadrant={item.photo.quadrant}
                   label={item.photo.alt}
                 />
               </div>
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-[linear-gradient(transparent,#021b19f7)] px-[23px] pt-[115px] pb-[31px] text-white">
-                <div>
-                  <Eyebrow className="text-[#edce96]">
-                    {item.city}　/　{item.category}
-                  </Eyebrow>
-                  <h3 className="my-3 font-serif text-[33px] leading-[1.05] tracking-[-1px] text-white">
-                    {item.title}
-                  </h3>
-                  <div className="text-[15px] text-[#edce96]">{item.shortMeta}</div>
+              <div className="relative z-10 flex h-full flex-col justify-end">
+                <div className="flex items-end justify-between gap-4 bg-[linear-gradient(transparent,#021b19f7)] px-[23px] pt-[115px] pb-[31px] text-white rounded-b-[16px]">
+                  <div>
+                    <Eyebrow className="text-[#edce96]">
+                      {item.city}　/　{item.category}
+                    </Eyebrow>
+                    <h3 className="my-3 font-serif text-[33px] leading-[1.05] tracking-[-1px] text-white">
+                      {item.title}
+                    </h3>
+                    <div className="text-[15px] text-[#edce96]">{item.shortMeta}</div>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-[51px] w-[51px] shrink-0 -rotate-[40deg] items-center justify-center rounded-full border border-[#d1b182] text-white transition-colors duration-300 group-hover:border-[#dce991] group-hover:bg-[#dce991] group-hover:text-[#153831]"
+                  >
+                    <ArrowRightIcon />
+                  </span>
                 </div>
-                <span
-                  aria-hidden="true"
-                  className="inline-flex h-[51px] w-[51px] shrink-0 -rotate-[40deg] items-center justify-center rounded-full border border-[#d1b182] text-white transition-colors duration-300 group-hover:border-[#dce991] group-hover:bg-[#dce991] group-hover:text-[#153831]"
-                >
-                  <ArrowRightIcon />
-                </span>
               </div>
             </Link>
           ))}

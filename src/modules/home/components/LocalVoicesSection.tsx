@@ -20,13 +20,15 @@ export function LocalVoicesSection() {
           ref={photoRef}
           onPointerMove={tilt.onPointerMove}
           onPointerLeave={tilt.onPointerLeave}
-          className="atlas-sprite-box group relative h-[380px] overflow-hidden rounded-[15px] border-[11px] border-b-[42px] border-[#fff9ee] shadow-[var(--shadow-atlas)] transition-transform duration-500 sm:h-[490px] lg:[transform:rotateY(12deg)_rotateZ(-4deg)] lg:hover:[transform:translateZ(38px)_rotateY(4deg)_rotateZ(-1deg)]"
+          className="group relative h-[380px] rounded-[15px] border-[11px] border-b-[42px] border-[#fff9ee] bg-[#fff9ee] shadow-[var(--shadow-atlas)] transition-transform duration-500 [backface-visibility:hidden] sm:h-[490px] lg:[transform:rotateY(12deg)_rotateZ(-4deg)] lg:hover:[transform:translateZ(38px)_rotateY(4deg)_rotateZ(-1deg)]"
         >
-          <SpriteImage
-            src={LOCAL_VOICE.photo.src}
-            quadrant={LOCAL_VOICE.photo.quadrant}
-            label={LOCAL_VOICE.photo.alt}
-          />
+          <div className="atlas-sprite-box absolute inset-0 overflow-hidden rounded-[4px] [clip-path:inset(0_round_4px)] [transform:translateZ(0)]">
+            <SpriteImage
+              src={LOCAL_VOICE.photo.src}
+              quadrant={LOCAL_VOICE.photo.quadrant}
+              label={LOCAL_VOICE.photo.alt}
+            />
+          </div>
         </div>
 
         <div className="px-1 py-4 lg:px-[45px] lg:py-[60px]">

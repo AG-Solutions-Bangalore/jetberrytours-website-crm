@@ -74,7 +74,7 @@
   height: max(137.34cqw, 206cqh);
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  z-index: -2;
+  z-index: 0;
   transform-origin: 0 0;
   transition: scale 1s ease;
 }

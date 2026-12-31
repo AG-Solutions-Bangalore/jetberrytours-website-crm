@@ -30,14 +30,22 @@ export function DestinationDoors() {
               to={door.to}
               onPointerMove={tilt.onPointerMove}
               onPointerLeave={tilt.onPointerLeave}
-              className="atlas-sprite-box group relative block h-[435px] w-full overflow-hidden rounded-t-[165px] rounded-b-[10px] border-[7px] border-double border-[#e8ca8f] text-left text-white no-underline shadow-[var(--shadow-arch)] transition-transform duration-500 after:absolute after:inset-0 after:-z-10 after:bg-[linear-gradient(0deg,#041b17d9,transparent_67%)] after:content-[''] lg:w-[282px] lg:first:[transform:rotateY(28deg)_translateY(30px)] lg:nth-4:[transform:rotateY(-28deg)_translateY(30px)] lg:hover:[transform:translateZ(80px)]"
+              className="group relative block h-[435px] w-full rounded-t-[165px] rounded-b-[10px] border-[7px] border-double border-[#e8ca8f] bg-forest text-left text-white no-underline shadow-[var(--shadow-arch)] transition-transform duration-500 [backface-visibility:hidden] lg:w-[282px] lg:first:[transform:rotateY(28deg)_translateY(30px)] lg:nth-4:[transform:rotateY(-28deg)_translateY(30px)] lg:hover:z-10 lg:hover:[transform:translateZ(80px)]"
             >
-              <SpriteImage
-                src={door.photo.src}
-                quadrant={door.photo.quadrant}
-                label={door.photo.alt}
-              />
-              <div className="absolute inset-0 flex flex-col justify-end p-5 text-white">
+              {/* Separate inner clipped viewport prevents GPU scale/3D transform from escaping the arch */}
+              <div className="atlas-sprite-box absolute inset-0 overflow-hidden rounded-t-[158px] rounded-b-[3px] [clip-path:inset(0_round_158px_158px_3px_3px)] [transform:translateZ(0)]">
+                <SpriteImage
+                  src={door.photo.src}
+                  quadrant={door.photo.quadrant}
+                  label={door.photo.alt}
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(0deg,#041b17d9,transparent_67%)]"
+                />
+              </div>
+
+              <div className="relative z-10 flex h-full flex-col justify-end p-5 text-white">
                 <span className="font-sans text-[12px] font-bold uppercase tracking-[2.1px] text-gold">
                   {door.index}　 /　 {door.category}
                 </span>
