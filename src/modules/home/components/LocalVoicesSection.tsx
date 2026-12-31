@@ -1,4 +1,5 @@
 import { ButtonLink } from '../../../components/ui/Button'
+import { Eyebrow } from '../../../components/ui/Eyebrow'
 import { ArrowRightIcon } from '../../../components/ui/Icons'
 import { SpriteImage } from '../../../components/ui/SpriteImage'
 import { LOCAL_VOICE } from '../api/homeData'
@@ -10,27 +11,30 @@ export function LocalVoicesSection() {
   const tilt = useCardTilt()
 
   return (
-    <section className="atlas-dark py-[100px]" aria-labelledby="local-voices-heading">
-      <div className="atlas-container grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-12 [perspective:1300px]">
+    <section
+      aria-labelledby="local-voices-heading"
+      className="bg-forest bg-[radial-gradient(ellipse_at_90%_0,#285148,transparent_60%)] py-[100px] text-white"
+    >
+      <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-10 px-[clamp(1.25rem,6vw,5.4rem)] [perspective:1300px] lg:grid-cols-2 lg:gap-12">
         <div
           ref={photoRef}
           onPointerMove={tilt.onPointerMove}
           onPointerLeave={tilt.onPointerLeave}
-          className="atlas-art atlas-framed-photo atlas-reveal h-[380px] sm:h-[490px]"
+          className="atlas-sprite-box group relative h-[380px] overflow-hidden rounded-[15px] border-[11px] border-b-[42px] border-[#fff9ee] shadow-[var(--shadow-atlas)] transition-transform duration-500 sm:h-[490px] lg:[transform:rotateY(12deg)_rotateZ(-4deg)] lg:hover:[transform:translateZ(38px)_rotateY(4deg)_rotateZ(-1deg)]"
         >
           <SpriteImage
-            src={LOCAL_VOICE.image}
-            quadrant={LOCAL_VOICE.quadrant}
-            label={LOCAL_VOICE.alt}
+            src={LOCAL_VOICE.photo.src}
+            quadrant={LOCAL_VOICE.photo.quadrant}
+            label={LOCAL_VOICE.photo.alt}
           />
         </div>
 
         <div className="px-1 py-4 lg:px-[45px] lg:py-[60px]">
-          <div className="atlas-cap text-gold">{LOCAL_VOICE.eyebrow}</div>
+          <Eyebrow className="text-gold">{LOCAL_VOICE.eyebrow}</Eyebrow>
           <h2
             id="local-voices-heading"
             ref={headingRef}
-            className="atlas-reveal mt-5 mb-6 text-[clamp(2.6rem,4.5vw,65px)] leading-[0.98] tracking-[-2px] text-white"
+            className="mt-5 mb-6 font-serif text-[clamp(2.6rem,4.5vw,65px)] leading-[0.98] tracking-[-2px] text-white"
           >
             {LOCAL_VOICE.titleLine}
             <br />

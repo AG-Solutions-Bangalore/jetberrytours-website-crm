@@ -14,17 +14,25 @@ interface SpriteImageProps {
   quadrant: SpriteQuadrant
   label: string
   className?: string
+  priority?: boolean
 }
 
-export function SpriteImage({ src, quadrant, label, className = '' }: SpriteImageProps) {
+export function SpriteImage({
+  src,
+  quadrant,
+  label,
+  className = '',
+  priority = false,
+}: SpriteImageProps) {
   if (quadrant === 'full') {
     return (
       <img
         src={src}
         alt={label}
-        className={`h-full w-full object-cover ${className}`}
-        loading="lazy"
+        fetchPriority={priority ? 'high' : undefined}
+        loading={priority ? undefined : 'lazy'}
         decoding="async"
+        className={`h-full w-full object-cover transition-transform duration-1000 group-hover:scale-[1.055] ${className}`}
       />
     )
   }

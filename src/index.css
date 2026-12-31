@@ -26,13 +26,14 @@
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
 
   --shadow-atlas: 0 34px 42px -18px #00171466, 0 6px 14px #041a1717;
+  --shadow-btn: inset 0 1px #ffffff66, 0 4px 0 #09261f, 0 13px 22px #07191528;
+  --shadow-btn-gold: inset 0 2px #fff7c9, 0 4px 0 #a26633, 0 13px 24px #100b0545;
+  --shadow-arch: 0 9px 0 #83582d, 0 36px 33px -11px #33221088;
+  --shadow-ticket: 12px 14px 0 -7px #c69a59, 25px 30px 0 -15px #153733, 0 44px 60px -10px #20170580;
+  --shadow-paper-stack: 5px 6px #e0d5be, 11px 12px #f9f2e8, 16px 18px #aa8b61, 0 34px 42px -18px #00171466;
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
     margin: 0;
     background-color: var(--color-forest-edge);
@@ -53,666 +54,108 @@
     font-size-adjust: from-font;
   }
 
-  button,
-  a,
-  select,
-  summary {
-    &:focus-visible {
-      outline: 2px solid var(--color-gold);
-      outline-offset: 3px;
-    }
+  :is(button, a, select, input, textarea, summary):focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
   }
 }
 
-@layer components {
-  .atlas-shell {
-    position: relative;
-    width: 100%;
-    max-width: 100%;
-    overflow-x: clip;
-    background:
-      radial-gradient(ellipse at top right, #e0c79e45, transparent 50%),
-      repeating-radial-gradient(ellipse at 110% 20%, #987b4810 0 1px, transparent 1px 21px),
-      var(--color-cream);
-    perspective: 2200px;
-    isolation: isolate;
-  }
+/* Minimal CSS primitives that Tailwind utilities cannot express directly */
+.atlas-sprite-box {
+  container-type: size;
+  isolation: isolate;
+}
 
-  .atlas-container {
-    width: 100%;
-    max-width: 1440px;
-    margin-inline: auto;
-    padding-inline: clamp(1.25rem, 6vw, 5.4rem);
-  }
+.atlas-sprite {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(206cqw, 309cqh);
+  height: max(137.34cqw, 206cqh);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  z-index: -2;
+  transform-origin: 0 0;
+  transition: scale 1s ease;
+}
 
-  /* Eyebrow caption */
-  .atlas-cap {
-    display: inline-flex;
-    align-items: center;
-    gap: 13px;
-    font-family: var(--font-sans);
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 2.1px;
-    color: var(--color-terracotta);
-  }
+.group:hover .atlas-sprite,
+.atlas-sprite-box:hover > .atlas-sprite {
+  scale: 1.055;
+}
 
-  .atlas-cap::before {
-    content: "";
-    width: 32px;
-    height: 1px;
-    background: currentColor;
-    flex-shrink: 0;
-  }
+/* Native Popover & Anchor Positioning */
+.site-menu-btn {
+  anchor-name: --atlas-menu-btn;
+}
 
-  .atlas-label {
-    font-family: var(--font-sans);
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 2.1px;
-  }
+.site-menu-popover {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 5.5rem;
+  inset-block-start: anchor(--atlas-menu-btn bottom);
+  inset-inline-end: 1.25rem;
+}
 
-  /* Signature 3D lip buttons */
-  .atlas-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    height: 54px;
-    padding-inline: 24px;
-    border-radius: 60px;
-    border: 0;
-    font-family: var(--font-sans);
-    font-size: 15px;
-    font-weight: 700;
-    white-space: nowrap;
-    cursor: pointer;
-    text-decoration: none;
-    background: var(--color-forest-mid);
-    color: #fff;
-    box-shadow:
-      inset 0 1px #ffffff66,
-      0 4px 0 #09261f,
-      0 13px 22px #07191528;
-    transition:
-      transform 0.35s ease,
-      background-color 0.35s ease,
-      color 0.35s ease,
-      box-shadow 0.35s ease;
-  }
+.site-menu-popover:is(:popover-open, .\:popover-open) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
 
-  .atlas-btn svg {
-    transition: transform 0.3s ease;
-    flex-shrink: 0;
-  }
+.dest-dropdown {
+  position: fixed;
+  inset: auto;
+}
 
-  .atlas-btn:hover {
-    background: var(--color-terracotta-hover);
-    color: #fff;
-  }
+.dest-dropdown:is(:popover-open, .\:popover-open) {
+  display: grid;
+  gap: 0.2rem;
+}
 
-  @media (prefers-reduced-motion: no-preference) {
-    .atlas-btn:hover {
-      transform: translateY(-4px);
-    }
-
-    .atlas-btn:hover svg {
-      transform: rotate(-35deg);
-    }
-  }
-
-  .atlas-btn-gold {
-    background: linear-gradient(155deg, #ffedbd, #edb567);
-    color: #312214;
-    box-shadow:
-      inset 0 2px #fff7c9,
-      0 4px 0 #a26633,
-      0 13px 24px #100b0545;
-  }
-
-  .atlas-btn-gold:hover {
-    background: var(--color-terracotta-hover);
-    color: #fff;
-  }
-
-  .atlas-btn-glass {
-    background: #ffffff15;
-    color: #fff;
-    border: 1px solid #ffffff77;
-    backdrop-filter: blur(12px);
-    box-shadow:
-      inset 0 1px #ffffff44,
-      0 13px 22px #07191528;
-  }
-
-  .atlas-btn-outline {
-    background: transparent;
-    color: inherit;
-    border: 1px solid #85978a;
-    box-shadow: none;
-  }
-
-  .atlas-btn-outline:hover {
-    background: var(--color-terracotta-hover);
-    border-color: var(--color-terracotta-hover);
-    color: #fff;
-  }
-
-  .atlas-round {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 51px;
-    height: 51px;
-    padding: 0;
-    border-radius: 9999px;
-    border: 1px solid #85978a;
-    background: transparent;
-    color: inherit;
-    flex-shrink: 0;
-    cursor: pointer;
-    box-shadow: none;
-    transition:
-      background-color 0.3s ease,
-      color 0.3s ease,
-      border-color 0.3s ease,
-      transform 0.3s ease;
-  }
-
-  .atlas-round:hover {
-    background: #dce991;
-    border-color: #dce991;
-    color: #153831;
-  }
-
-  /* Responsive Header with Native Popover Mobile Menu */
-  .site-header {
-    position: relative;
-    z-index: 20;
-    border-bottom: 1px solid #647e752c;
-    background: #fcf9f1b0;
-    backdrop-filter: blur(10px);
-    font-size: 15px;
-  }
-
-  .site-header.is-overlay {
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline: 0;
-    background: transparent;
-    backdrop-filter: none;
-    color: #fff8e7;
-    border-color: #ffffff45;
-  }
-
-  .site-header .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    min-height: 96px;
-  }
-
-  .site-header .header-inner > * {
-    flex-shrink: 0;
-  }
-
-  .site-header nav a {
-    color: inherit;
-    text-decoration: none;
-    transition: color 0.25s ease;
-  }
-
-  .site-header nav a:hover,
-  .site-header nav button.nav-trigger:hover {
-    color: #c78436;
-  }
-
-  .site-header nav a[aria-current="page"] {
-    text-decoration: underline;
-    text-underline-offset: 6px;
-    text-decoration-thickness: 1.5px;
-  }
-
-  .site-menu-btn {
-    anchor-name: --atlas-menu-btn;
-  }
-
-  .site-menu-popover {
-    position: fixed;
-    inset: auto;
-    inset-block-start: 5.5rem;
-    inset-block-start: anchor(--atlas-menu-btn bottom);
-    inset-inline-end: 1.25rem;
-    inline-size: min(85dvw, 22rem);
-    max-inline-size: calc(100dvw - 2rem);
-    max-block-size: calc(100dvh - 6.5rem);
-    margin-block-start: 0.5rem;
-    padding: 1.25rem;
-    overflow: auto;
-    border-radius: 18px;
-    border: 1px solid #d1b88b;
-    background: #092a28f5;
-    color: #fff8e7;
-    box-shadow: var(--shadow-atlas);
-  }
-
-  .site-menu-popover:is(:popover-open, .\:popover-open) {
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-  }
-
-  @supports not selector(:popover-open) {
-    [popover]:not(.\:popover-open) {
-      display: none;
-    }
-  }
-
+@supports (position-area: block-end) {
   .dest-dropdown {
-    position: fixed;
-    inset: auto;
-    margin-block-start: 0.5rem;
-    padding: 0.75rem;
-    min-inline-size: 13rem;
-    border-radius: 16px;
-    border: 1px solid #d1b88b88;
-    background: #092a28f5;
-    color: #fff8e7;
-    box-shadow: var(--shadow-atlas);
-    overflow: visible;
-  }
-
-  .dest-dropdown:is(:popover-open, .\:popover-open) {
-    display: grid;
-    gap: 0.2rem;
-  }
-
-  @supports (position-area: block-end) {
-    .dest-dropdown {
-      position: absolute;
-      position-area: block-end span-inline-end;
-      position-try-fallbacks: flip-block, flip-inline;
-      height: auto;
-    }
-  }
-
-  .dest-dropdown::before {
-    content: "";
     position: absolute;
-    inset-inline: 0;
-    inset-block-end: 100%;
-    block-size: 0.5rem;
-  }
-
-  .dest-dropdown a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.55rem 0.75rem;
-    border-radius: 10px;
-    color: #fff8e7;
-    text-decoration: none;
-    font-size: 14px;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-
-  .dest-dropdown a:hover {
-    background: #ffffff18;
-    color: var(--color-gold);
-  }
-
-  /* 2x2 Sprite Sheet Crop Container */
-  .atlas-art {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    container-type: size;
-    border-radius: 15px;
-  }
-
-  .atlas-sprite {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: max(206cqw, 309cqh);
-    height: max(137.34cqw, 206cqh);
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    z-index: -2;
-    transform-origin: 0 0;
-    transition: scale 1s ease;
-  }
-
-  .atlas-art:hover > .atlas-sprite,
-  .atlas-card:hover .atlas-sprite {
-    scale: 1.055;
-  }
-
-  .atlas-art-scrim::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(0deg, #041b17d9, transparent 67%);
-  }
-
-  /* Hero section */
-  .atlas-intro {
-    position: relative;
-    min-height: 760px;
-    color: #fff8eb;
-    overflow: hidden;
-    background: #061f1e;
-    isolation: isolate;
-    perspective: 1300px;
-  }
-
-  @media (min-width: 1024px) {
-    .atlas-intro {
-      height: 840px;
-    }
-  }
-
-  .atlas-intro::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(90deg, #031714b3, #03171455 48%, transparent 72%),
-      linear-gradient(#030d0b66, transparent 23%, transparent 80%, #020f0f85);
-    z-index: -1;
-    pointer-events: none;
-  }
-
-  .atlas-intro-scene {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 68% center;
-    z-index: -3;
-  }
-
-  @media (min-width: 1024px) {
-    .atlas-intro-scene {
-      object-position: center;
-    }
-  }
-
-  .atlas-intro h1 {
-    font-size: clamp(3.3rem, 8.2vw, 118px);
-    line-height: 0.92;
-    letter-spacing: clamp(-2px, -0.35vw, -5px);
-    text-shadow:
-      1px 3px 0 #200e063d,
-      0 12px 25px #06121845;
-  }
-
-  .atlas-intro em.spark {
-    display: none;
-    position: absolute;
-    width: 3px;
-    height: 3px;
-    border-radius: 99px;
-    background: #ffda89;
-    box-shadow: 0 0 9px #ffbd49;
-    pointer-events: none;
-    z-index: -1;
-  }
-
-  /* Overlapping Finder Bar */
-  .atlas-finder {
-    position: relative;
-    z-index: 10;
-    margin-top: -58px;
-    border: 1px solid #fff9e7;
-    border-bottom: 5px solid var(--color-gold-brass);
-    border-radius: 20px;
-    background: linear-gradient(120deg, var(--color-cream-soft), var(--color-parchment));
-    box-shadow: var(--shadow-atlas);
-  }
-
-  /* Dark editorial band & footer */
-  .atlas-dark {
-    color: #fff;
-    background: radial-gradient(ellipse at 90% 0, var(--color-forest-soft), transparent 60%), var(--color-forest);
-  }
-
-  /* 3D Fanned Card Deck */
-  .atlas-deck {
-    overflow: hidden;
-    background: radial-gradient(ellipse at 50% 80%, #c3a37666, transparent 61%);
-  }
-
-  .atlas-deck-grid {
-    perspective: 1400px;
-    transform-style: preserve-3d;
-  }
-
-  .atlas-deck-card {
-    position: relative;
-    padding: 0;
-    overflow: hidden;
-    height: 440px;
-    background: #082620;
-    border-radius: 20px;
-    border: 4px solid var(--color-cream-border);
-    box-shadow: 0 35px 38px -12px #29140580;
-    transform-style: preserve-3d;
-    transition:
-      transform 0.55s ease,
-      box-shadow 0.55s ease;
-  }
-
-  @media (min-width: 1024px) {
-    .atlas-deck-card {
-      height: 488px;
-    }
-
-    .atlas-deck-card:first-child {
-      transform: rotateY(23deg) rotateZ(-5deg) translateX(17px);
-    }
-
-    .atlas-deck-card:nth-child(2) {
-      transform: translateZ(74px);
-      z-index: 2;
-    }
-
-    .atlas-deck-card:last-child {
-      transform: rotateY(-23deg) rotateZ(5deg) translateX(-17px);
-    }
-
-    .atlas-deck-card:hover {
-      transform: translateZ(120px) rotateX(4deg);
-      z-index: 5;
-    }
-  }
-
-  .atlas-deck-overlay {
-    position: absolute;
-    inset-inline: 0;
-    inset-block-end: 0;
-    padding: 115px 23px 31px;
-    background: linear-gradient(transparent, #021b19f7);
-    color: #fff;
-  }
-
-  .atlas-deck-card .atlas-round {
-    border-color: #d1b182;
-    transform: rotate(-40deg);
-  }
-
-  .atlas-deck-card:hover .atlas-round {
-    background: #dce991;
-    border-color: #dce991;
-    color: #153831;
-  }
-
-  /* Tilted Polaroid Local Voices Photo */
-  .atlas-framed-photo {
-    border: 11px solid #fff9ee;
-    border-bottom-width: 42px;
-    box-shadow: var(--shadow-atlas);
-    transition: transform 0.6s ease;
-  }
-
-  @media (min-width: 1024px) {
-    .atlas-framed-photo {
-      transform: rotateY(12deg) rotateZ(-4deg);
-    }
-
-    .atlas-framed-photo:hover {
-      transform: translateZ(38px) rotateY(4deg) rotateZ(-1deg);
-    }
-  }
-
-  /* Gold Marquee */
-  .atlas-marquee {
-    background: var(--color-gold-warm);
-    color: var(--color-ink);
-    overflow: hidden;
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: clamp(1.6rem, 2.5vw, 33px);
-  }
-
-  .atlas-marquee-track {
-    display: flex;
-    width: max-content;
-    white-space: nowrap;
-  }
-
-  .atlas-marquee[data-paused="true"] .atlas-marquee-track {
-    animation-play-state: paused;
-  }
-
-  /* Interactive 3D Compass Dial section */
-  .atlas-dial {
-    position: relative;
-    overflow: hidden;
-    color: #fef4da;
-    background:
-      repeating-radial-gradient(ellipse at 50% 71%, transparent 0 29px, #b4a6721a 30px 31px),
-      radial-gradient(ellipse at center, #335f51, #062423 70%);
-  }
-
-  .atlas-instrument {
-    filter: drop-shadow(0 35px 20px #02080891);
-    cursor: grab;
-    touch-action: none;
-  }
-
-  .atlas-instrument:active {
-    cursor: grabbing;
-  }
-
-  /* Arched Destination Doors Shelf */
-  .atlas-shelf {
-    background: linear-gradient(#f5eedf, var(--color-sand));
-  }
-
-  .atlas-archs {
-    perspective: 1350px;
-  }
-
-  .atlas-arch {
-    border: 7px double #e8ca8f;
-    border-radius: 165px 165px 10px 10px;
-    box-shadow:
-      0 9px 0 var(--color-gold-deep),
-      0 36px 33px -11px #33221088;
-    transition: transform 0.6s ease;
-  }
-
-  @media (min-width: 1024px) {
-    .atlas-arch:nth-child(1) {
-      transform: rotateY(28deg) translateY(30px);
-    }
-
-    .atlas-arch:nth-child(4) {
-      transform: rotateY(-28deg) translateY(30px);
-    }
-
-    .atlas-arch:hover {
-      transform: translateZ(80px);
-    }
-  }
-
-  .atlas-arch .atlas-round {
-    width: 34px;
-    height: 34px;
-    transform: rotate(-40deg);
-  }
-
-  .atlas-arch:hover .atlas-round {
-    background: #dce991;
-    border-color: #dce991;
-    color: #153831;
-  }
-
-  /* Accessible Accordion (Modern Web Guidance) */
-  .atlas-accordion details {
-    border-bottom: 1px solid #7f968853;
-  }
-
-  .atlas-accordion summary {
-    list-style: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-block: 22px;
-    cursor: pointer;
-    font-weight: 700;
-    color: var(--color-body-ink);
-    transition: color 0.25s ease;
-  }
-
-  .atlas-accordion summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .atlas-accordion summary:hover {
-    color: #b48245;
-  }
-
-  .atlas-accordion .faq-plus {
-    font-size: 20px;
-    line-height: 1;
-    flex-shrink: 0;
-    transition: rotate 0.25s ease;
-  }
-
-  .atlas-accordion details[open] .faq-plus {
-    rotate: 45deg;
-  }
-
-  .atlas-accordion details::details-content {
-    interpolate-size: allow-keywords;
-    overflow: clip;
-    contain: layout;
-  }
-
-  .atlas-accordion details:not([open])::details-content {
-    block-size: 0;
-  }
-
-  .atlas-accordion .faq-answer {
-    margin: 0 0 22px;
-    color: var(--color-muted-ink);
-    max-width: 60ch;
-  }
-
-  /* Reveal state defaults to visible when reduced motion is enabled */
-  .atlas-reveal {
-    opacity: 1;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline;
+    height: auto;
   }
 }
 
+.dest-dropdown::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 100%;
+  block-size: 0.5rem;
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+/* Native <details> accordion animation */
+details.atlas-details summary::-webkit-details-marker {
+  display: none;
+}
+
+details.atlas-details[open] .faq-plus {
+  rotate: 45deg;
+}
+
+details.atlas-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.atlas-details:not([open])::details-content {
+  block-size: 0;
+}
+
+/* Motion keyframes */
 @keyframes atlas-zoom {
   from {
     scale: 1.09;
@@ -765,48 +208,40 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .atlas-intro-scene {
+  .animate-atlas-zoom {
     animation: atlas-zoom 9s ease-out both;
   }
 
-  .atlas-words > * {
+  .animate-atlas-pop {
     animation: atlas-pop 0.92s both;
   }
 
-  .atlas-words h1 {
-    animation-delay: 0.12s;
+  .animate-atlas-fade-up {
+    animation: atlas-fade-up 0.85s both;
   }
 
-  .atlas-words p {
-    animation-delay: 0.22s;
-  }
-
-  .atlas-words .atlas-hero-actions {
-    animation-delay: 0.32s;
-  }
-
-  .atlas-finder {
-    animation: atlas-fade-up 0.95s 0.42s both;
-  }
-
-  .atlas-intro em.spark {
-    display: block;
+  .animate-atlas-spark {
+    display: block !important;
     animation: atlas-spark 7s infinite;
   }
 
-  .atlas-marquee-track {
+  .animate-atlas-marquee {
     animation: atlas-slide 25s linear infinite;
   }
 
-  .atlas-reveal.is-pending {
+  [data-paused="true"] .animate-atlas-marquee {
+    animation-play-state: paused;
+  }
+
+  .is-pending {
     opacity: 0;
   }
 
-  .atlas-reveal.is-visible {
+  .is-visible {
     animation: atlas-fade-up 0.8s both;
   }
 
-  .atlas-accordion details::details-content {
+  details.atlas-details::details-content {
     transition:
       block-size 0.3s ease-in-out,
       content-visibility 0.3s ease-in-out,

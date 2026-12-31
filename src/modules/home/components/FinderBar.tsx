@@ -2,18 +2,24 @@ import { useId, useState } from 'react'
 import type { FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { Button } from '../../../components/ui/Button'
-import { ArrowRightIcon, ChevronDownIcon } from '../../../components/ui/Icons'
+import { ChevronDownIcon, ArrowRightIcon } from '../../../components/ui/Icons'
 import { ROUTES } from '../../../constants/company'
 import { FINDER_OPTIONS } from '../api/homeData'
 
-export function FinderBar() {
+interface FinderBarProps {
+  defaultExperience?: string
+}
+
+export function FinderBar({ defaultExperience }: FinderBarProps) {
   const navigate = useNavigate()
   const expId = useId()
   const whereId = useId()
   const whenId = useId()
   const guestsId = useId()
 
-  const [experience, setExperience] = useState<string>(FINDER_OPTIONS.experience[0])
+  const [experience, setExperience] = useState<string>(
+    defaultExperience ?? FINDER_OPTIONS.experience[0],
+  )
   const [where, setWhere] = useState<string>(FINDER_OPTIONS.where[0])
   const [when, setWhen] = useState<string>(FINDER_OPTIONS.when[0])
   const [guests, setGuests] = useState<string>(FINDER_OPTIONS.guests[1])
@@ -32,11 +38,11 @@ export function FinderBar() {
   ]
 
   return (
-    <div className="atlas-container">
+    <div className="mx-auto w-full max-w-[1440px] px-[clamp(1.25rem,6vw,5.4rem)]">
       <form
         onSubmit={handleSubmit}
         aria-label="Find walks and tours"
-        className="atlas-finder grid grid-cols-1 gap-5 px-6 py-6 sm:grid-cols-2 lg:flex lg:items-center lg:justify-between lg:gap-6 lg:px-[35px] lg:py-[28px]"
+        className="animate-atlas-fade-up relative z-10 -mt-[58px] grid grid-cols-1 gap-5 rounded-[20px] border border-[#fff9e7] border-b-[5px] border-b-gold-brass bg-[linear-gradient(120deg,#fffcf3,#efe8d9)] px-6 py-6 shadow-[var(--shadow-atlas)] [animation-delay:420ms] sm:grid-cols-2 lg:flex lg:items-center lg:justify-between lg:gap-6 lg:px-[35px] lg:py-[28px]"
       >
         {fields.map((field, index) => (
           <div
@@ -45,7 +51,10 @@ export function FinderBar() {
               index < fields.length - 1 ? 'lg:border-r lg:border-[#dce5db] lg:pr-8' : 'lg:pr-4'
             }`}
           >
-            <label htmlFor={field.id} className="atlas-label mb-[5px] block text-[#8a4b32]">
+            <label
+              htmlFor={field.id}
+              className="mb-[5px] block font-sans text-[12px] font-bold uppercase tracking-[2.1px] text-[#8a4b32]"
+            >
               {field.label}
             </label>
             <div className="relative flex items-center">

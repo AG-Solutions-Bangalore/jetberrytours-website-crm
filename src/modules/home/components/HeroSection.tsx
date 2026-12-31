@@ -1,8 +1,9 @@
-import { Link } from 'react-router'
+import { useState } from 'react'
 import { ButtonLink } from '../../../components/ui/Button'
+import { Eyebrow } from '../../../components/ui/Eyebrow'
 import { ArrowRightIcon } from '../../../components/ui/Icons'
-import { COMPANY, ROUTES } from '../../../constants/company'
-import { HERO_MEDIA } from '../api/homeData'
+import { ROUTES } from '../../../constants/company'
+import { HERO_SLIDES } from '../api/homeData'
 
 const SPARKS = Array.from({ length: 32 }, (_, idx) => ({
   id: idx,
@@ -12,21 +13,30 @@ const SPARKS = Array.from({ length: 32 }, (_, idx) => ({
 }))
 
 export function HeroSection() {
+  const [slideIdx, setSlideIdx] = useState(0)
+  const slide = HERO_SLIDES[slideIdx]
+
+  const nextSlide = () => setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length)
+
   return (
-    <section className="atlas-intro" aria-label="Introduction">
+    <section
+      aria-label="Introduction"
+      className="relative min-h-[760px] overflow-hidden bg-[#061f1e] text-[#fff8eb] [perspective:1300px] isolate lg:h-[840px] after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:bg-[linear-gradient(90deg,#031714b3,#03171455_48%,transparent_72%),linear-gradient(#030d0b66,transparent_23%,transparent_80%,#020f0f85)] after:content-['']"
+    >
       <img
-        src={HERO_MEDIA.image}
-        alt={HERO_MEDIA.alt}
-        className="atlas-intro-scene"
+        key={slide.id}
+        src={slide.image}
+        alt={slide.alt}
         fetchPriority="high"
         decoding="async"
+        className="animate-atlas-zoom absolute inset-0 -z-30 h-full w-full object-cover object-[68%_center] lg:object-center"
       />
 
       {SPARKS.map((spark) => (
         <em
           key={spark.id}
           aria-hidden="true"
-          className="spark"
+          className="animate-atlas-spark pointer-events-none absolute -z-10 hidden h-[3px] w-[3px] rounded-full bg-[#ffda89] shadow-[0_0_9px_#ffbd49]"
           style={{
             left: spark.left,
             top: spark.top,
@@ -35,18 +45,20 @@ export function HeroSection() {
         />
       ))}
 
-      <div className="atlas-container relative flex min-h-[760px] flex-col justify-center pt-32 pb-28 lg:h-[840px] lg:pt-28 lg:pb-24">
-        <div className="atlas-words max-w-[680px]">
-          <div className="atlas-cap tracking-[3.5px] text-gold">{COMPANY.heroEyebrow}</div>
-          <h1 className="my-7 text-cream-light">
-            {COMPANY.brandName},
+      <div className="relative mx-auto flex min-h-[760px] w-full max-w-[1440px] flex-col justify-center px-[clamp(1.25rem,6vw,5.4rem)] pt-32 pb-28 lg:h-[840px] lg:pt-28 lg:pb-24">
+        <div key={slide.id} className="max-w-[680px]">
+          <Eyebrow className="animate-atlas-pop tracking-[3.5px] text-gold">
+            {slide.eyebrow}
+          </Eyebrow>
+          <h1 className="animate-atlas-pop my-7 font-serif text-[clamp(3.3rem,8.2vw,118px)] leading-[0.92] tracking-[clamp(-2px,-0.35vw,-5px)] text-cream-light [animation-delay:120ms] [text-shadow:1px_3px_0_#200e063d,0_12px_25px_#06121845]">
+            {slide.titleLine}
             <br />
-            <i className="text-[0.92em] text-gold">in miniature.</i>
+            <i className="text-[0.92em] text-gold">{slide.titleAccent}</i>
           </h1>
-          <p className="mb-9 max-w-[490px] text-lg text-[#f3ebda] sm:text-[19px]">
-            {COMPANY.description}
+          <p className="animate-atlas-pop mb-9 max-w-[490px] text-lg text-[#f3ebda] [animation-delay:220ms] sm:text-[19px]">
+            {slide.description}
           </p>
-          <div className="atlas-hero-actions flex flex-wrap items-center gap-4 sm:gap-5">
+          <div className="animate-atlas-pop flex flex-wrap items-center gap-4 [animation-delay:320ms] sm:gap-5">
             <ButtonLink to={ROUTES.walks} variant="gold">
               Explore walks
               <ArrowRightIcon />
@@ -58,21 +70,23 @@ export function HeroSection() {
           </div>
         </div>
 
-        <Link
-          to={HERO_MEDIA.orbitTo}
-          className="mt-10 inline-flex w-fit items-center gap-[18px] text-[12px] tracking-[3px] text-[#f7deab] no-underline transition-colors hover:text-white lg:absolute lg:right-[6%] lg:bottom-[112px] lg:mt-0"
+        <button
+          type="button"
+          onClick={nextSlide}
+          aria-label={`Next featured scene: currently ${slide.place}`}
+          className="mt-10 inline-flex w-fit cursor-pointer items-center gap-[18px] border-0 bg-transparent p-0 font-sans text-[12px] tracking-[3px] text-[#f7deab] transition-colors hover:text-white lg:absolute lg:right-[6%] lg:bottom-[112px] lg:mt-0"
         >
-          <b className="font-serif text-[40px] font-normal italic leading-none">
-            {HERO_MEDIA.orbitCurrent}
+          <b className="font-serif text-[40px] leading-none font-normal italic">
+            {slide.index}
           </b>
           <span
             aria-hidden="true"
             className="h-px w-[95px] bg-[linear-gradient(90deg,#ffd794_33%,#fff6_33%)]"
           />
           <span>
-            {HERO_MEDIA.orbitTotal}　 /　 {HERO_MEDIA.orbitPlace}　 ✦
+            03　 /　 {slide.place}　 ✦
           </span>
-        </Link>
+        </button>
       </div>
     </section>
   )

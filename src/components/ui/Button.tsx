@@ -4,11 +4,16 @@ import type { LinkProps } from 'react-router'
 
 export type ButtonVariant = 'primary' | 'gold' | 'glass' | 'outline'
 
+const BASE_BUTTON =
+  'group/btn inline-flex h-[54px] cursor-pointer items-center justify-center gap-3.5 whitespace-nowrap rounded-full px-6 font-sans text-[15px] font-bold no-underline transition-all duration-300 motion-safe:hover:-translate-y-1 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-300 motion-safe:hover:[&_svg]:-rotate-[35deg]'
+
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
-  primary: 'atlas-btn',
-  gold: 'atlas-btn atlas-btn-gold',
-  glass: 'atlas-btn atlas-btn-glass',
-  outline: 'atlas-btn atlas-btn-outline',
+  primary: 'border-0 bg-forest-mid text-white shadow-[var(--shadow-btn)]',
+  gold: 'border-0 bg-[linear-gradient(155deg,#ffedbd,#edb567)] text-[#312214] shadow-[var(--shadow-btn-gold)]',
+  glass:
+    'border border-white/45 bg-white/10 text-white backdrop-blur-md shadow-[inset_0_1px_#ffffff44,0_13px_22px_#07191528] hover:border-terracotta-hover hover:bg-terracotta-hover hover:text-white',
+  outline:
+    'border border-[#85978a] bg-transparent text-inherit shadow-none hover:border-terracotta-hover hover:bg-terracotta-hover hover:text-white',
 }
 
 interface BaseProps {
@@ -27,7 +32,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   return (
-    <button type={type} className={`${VARIANT_CLASS[variant]} ${className}`} {...props}>
+    <button type={type} className={`${BASE_BUTTON} ${VARIANT_CLASS[variant]} ${className}`} {...props}>
       {children}
     </button>
   )
@@ -42,7 +47,7 @@ export function ButtonLink({
   ...props
 }: ButtonLinkProps) {
   return (
-    <Link className={`${VARIANT_CLASS[variant]} ${className}`} {...props}>
+    <Link className={`${BASE_BUTTON} ${VARIANT_CLASS[variant]} ${className}`} {...props}>
       {children}
     </Link>
   )

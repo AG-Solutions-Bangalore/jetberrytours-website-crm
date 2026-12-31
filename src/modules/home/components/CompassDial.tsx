@@ -266,22 +266,26 @@ export function CompassDial() {
 
   return (
     <section
-      className="atlas-dial pt-[72px] pb-16 text-center lg:min-h-[820px] lg:pb-0"
       aria-labelledby="compass-heading"
+      className="relative overflow-hidden bg-[repeating-radial-gradient(ellipse_at_50%_71%,transparent_0_29px,#b4a6721a_30px_31px),radial-gradient(ellipse_at_center,#335f51,#062423_70%)] pt-[72px] pb-16 text-center text-[#fef4da] lg:min-h-[820px] lg:pb-0"
     >
-      <div className="atlas-container relative lg:min-h-[748px]">
-        <div className="atlas-label text-gold">Choose your pace</div>
+      <div className="relative mx-auto w-full max-w-[1440px] px-[clamp(1.25rem,6vw,5.4rem)] lg:min-h-[748px]">
+        <div className="font-sans text-[12px] font-bold uppercase tracking-[2.1px] text-gold">
+          Choose your pace
+        </div>
         <h2
           id="compass-heading"
-          className="mt-4 mb-6 text-[clamp(2.8rem,5.5vw,80px)] leading-[0.98] tracking-[-2px] text-[#fef4da]"
+          className="mt-4 mb-6 font-serif text-[clamp(2.8rem,5.5vw,80px)] leading-[0.98] tracking-[-2px] text-[#fef4da]"
         >
           Where will you <i className="text-gold">turn?</i>
         </h2>
 
         <div className="relative mt-6 grid grid-cols-1 items-center gap-10 lg:mt-0 lg:block">
           <div className="order-2 text-left lg:absolute lg:top-[140px] lg:left-0 lg:w-[310px]">
-            <div className="atlas-label text-gold">01　 /　 ON FOOT</div>
-            <h3 className="my-4 text-[clamp(2.4rem,4vw,55px)] leading-[1.05] tracking-[-1px] text-[#fef4da]">
+            <div className="font-sans text-[12px] font-bold uppercase tracking-[2.1px] text-gold">
+              01　 /　 ON FOOT
+            </div>
+            <h3 className="my-4 font-serif text-[clamp(2.4rem,4vw,55px)] leading-[1.05] tracking-[-1px] text-[#fef4da]">
               Walks
             </h3>
             <p className="mb-7 max-w-[310px] text-[#e4e5d8]">
@@ -297,12 +301,14 @@ export function CompassDial() {
             ref={containerRef}
             role="img"
             aria-label="Interactive 3D brass compass — drag to rotate"
-            className="atlas-instrument order-1 mx-auto aspect-[660/535] w-full max-w-[660px] lg:absolute lg:top-[-8px] lg:left-1/2 lg:w-[660px] lg:-translate-x-1/2"
+            className="order-1 mx-auto aspect-[660/535] w-full max-w-[660px] cursor-grab touch-none [filter:drop-shadow(0_35px_20px_#02080891)] active:cursor-grabbing lg:absolute lg:top-[-8px] lg:left-1/2 lg:w-[660px] lg:-translate-x-1/2"
           />
 
           <div className="order-3 text-left lg:absolute lg:top-[140px] lg:right-0 lg:w-[310px] lg:text-right">
-            <div className="atlas-label text-gold">02　 /　 BY ROAD</div>
-            <h3 className="my-4 text-[clamp(2.4rem,4vw,55px)] leading-[1.05] tracking-[-1px] text-[#fef4da]">
+            <div className="font-sans text-[12px] font-bold uppercase tracking-[2.1px] text-gold">
+              02　 /　 BY ROAD
+            </div>
+            <h3 className="my-4 font-serif text-[clamp(2.4rem,4vw,55px)] leading-[1.05] tracking-[-1px] text-[#fef4da]">
               Tours
             </h3>
             <p className="mb-7 max-w-[310px] text-[#e4e5d8] lg:ml-auto">
@@ -315,7 +321,7 @@ export function CompassDial() {
           </div>
         </div>
 
-        <div className="atlas-label mt-10 text-gold lg:absolute lg:bottom-[36px] lg:left-0 lg:mt-0 lg:w-full">
+        <div className="mt-10 font-sans text-[12px] font-bold uppercase tracking-[2.1px] text-gold lg:absolute lg:bottom-[36px] lg:left-0 lg:mt-0 lg:w-full">
           Drag to turn the compass
         </div>
       </div>
