@@ -3,9 +3,15 @@ import { Link } from 'react-router'
 import type { LinkProps } from 'react-router'
 
 export type ButtonVariant = 'primary' | 'gold' | 'glass' | 'outline'
+export type ButtonSize = 'md' | 'responsive'
 
 const BASE_BUTTON =
-  'group/btn inline-flex h-[54px] cursor-pointer items-center justify-center gap-3.5 whitespace-nowrap rounded-full px-6 font-sans text-[15px] font-bold no-underline transition-all duration-300 motion-safe:hover:-translate-y-1 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-300 motion-safe:hover:[&_svg]:-rotate-[35deg]'
+  'group/btn inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full font-sans font-bold no-underline transition-all duration-300 motion-safe:hover:-translate-y-1 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-300 motion-safe:hover:[&_svg]:-rotate-[35deg]'
+
+const SIZE_CLASS: Record<ButtonSize, string> = {
+  md: 'h-[54px] gap-3.5 px-6 text-[15px]',
+  responsive: 'h-[44px] gap-2 px-3.5 text-[13.5px] sm:h-[54px] sm:gap-3.5 sm:px-6 sm:text-[15px]',
+}
 
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
   primary: 'border-0 bg-forest-mid text-white shadow-[var(--shadow-btn)]',
@@ -18,6 +24,7 @@ const VARIANT_CLASS: Record<ButtonVariant, string> = {
 
 interface BaseProps {
   variant?: ButtonVariant
+  size?: ButtonSize
   className?: string
   children: ReactNode
 }
@@ -26,13 +33,18 @@ type ButtonProps = BaseProps & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'cl
 
 export function Button({
   variant = 'primary',
+  size = 'md',
   className = '',
   type = 'button',
   children,
   ...props
 }: ButtonProps) {
   return (
-    <button type={type} className={`${BASE_BUTTON} ${VARIANT_CLASS[variant]} ${className}`} {...props}>
+    <button
+      type={type}
+      className={`${BASE_BUTTON} ${SIZE_CLASS[size]} ${VARIANT_CLASS[variant]} ${className}`}
+      {...props}
+    >
       {children}
     </button>
   )
@@ -42,12 +54,16 @@ type ButtonLinkProps = BaseProps & Omit<LinkProps, 'className'>
 
 export function ButtonLink({
   variant = 'primary',
+  size = 'md',
   className = '',
   children,
   ...props
 }: ButtonLinkProps) {
   return (
-    <Link className={`${BASE_BUTTON} ${VARIANT_CLASS[variant]} ${className}`} {...props}>
+    <Link
+      className={`${BASE_BUTTON} ${SIZE_CLASS[size]} ${VARIANT_CLASS[variant]} ${className}`}
+      {...props}
+    >
       {children}
     </Link>
   )

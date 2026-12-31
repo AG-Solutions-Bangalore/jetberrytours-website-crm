@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { ButtonLink } from '../../../components/ui/Button'
 import { Eyebrow } from '../../../components/ui/Eyebrow'
 import { ArrowRightIcon } from '../../../components/ui/Icons'
@@ -13,45 +12,54 @@ const SPARKS = Array.from({ length: 32 }, (_, idx) => ({
 }))
 
 export function HeroSection() {
-  const [slideIdx, setSlideIdx] = useState(0)
-  const slide = HERO_SLIDES[slideIdx]
-
-  const nextSlide = () => setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length)
+  const slide = HERO_SLIDES[0]
 
   return (
     <section
       aria-label="Introduction"
-      className="relative min-h-[760px] overflow-hidden bg-[#061f1e] text-[#fff8eb] [perspective:1300px] isolate lg:h-[840px] after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:bg-[linear-gradient(90deg,#031714b3,#03171455_48%,transparent_72%),linear-gradient(#030d0b66,transparent_23%,transparent_80%,#020f0f85)] after:content-['']"
+      className="relative overflow-hidden bg-[#061f1e] text-[#fff8eb] [perspective:1300px] isolate lg:h-[840px] lg:after:pointer-events-none lg:after:absolute lg:after:inset-0 lg:after:-z-10 lg:after:bg-[linear-gradient(90deg,#031714c4,#03171470_55%,#03171426_85%),linear-gradient(#030d0b66,transparent_23%,transparent_80%,#020f0f85)] lg:after:content-['']"
     >
-      <img
-        key={slide.id}
-        src={slide.image}
-        alt={slide.alt}
-        fetchPriority="high"
-        decoding="async"
-        className="animate-atlas-zoom absolute inset-0 -z-30 h-full w-full object-cover object-[68%_center] lg:object-center"
-      />
-
-      {SPARKS.map((spark) => (
-        <em
-          key={spark.id}
-          aria-hidden="true"
-          className="animate-atlas-spark pointer-events-none absolute -z-10 hidden h-[3px] w-[3px] rounded-full bg-[#ffda89] shadow-[0_0_9px_#ffbd49]"
-          style={{
-            left: spark.left,
-            top: spark.top,
-            animationDelay: spark.delay,
-          }}
+      {/* Mobile / tablet: larger, zoomed-in floating island melting cleanly into the dark text area below */}
+      <div className="relative h-[48svh] min-h-[320px] max-h-[480px] w-full overflow-hidden lg:absolute lg:inset-0 lg:-z-30 lg:h-full lg:max-h-none lg:min-h-0">
+        <img
+          key={slide.id}
+          src={slide.image}
+          alt={slide.alt}
+          fetchPriority="high"
+          decoding="async"
+          className="animate-atlas-zoom h-full w-full object-cover object-[78%_46%] origin-[78%_48%] [transform:scale(1.38)] sm:object-[72%_48%] sm:origin-[72%_48%] sm:[transform:scale(1.16)] lg:object-center lg:[transform:none]"
         />
-      ))}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(#030d0b73_0%,transparent_24%,transparent_64%,#061f1e_100%)] lg:hidden"
+        />
+      </div>
 
-      <div className="relative mx-auto flex min-h-[760px] w-full max-w-[1440px] flex-col justify-center px-[clamp(1.25rem,6vw,5.4rem)] pt-32 pb-28 [transform-style:preserve-3d] lg:h-[840px] lg:pt-28 lg:pb-24">
+      {/* Desktop floating golden embers */}
+      <div className="hidden lg:block" aria-hidden="true">
+        {SPARKS.map((spark) => (
+          <em
+            key={spark.id}
+            className="animate-atlas-spark pointer-events-none absolute -z-10 hidden h-[3px] w-[3px] rounded-full bg-[#ffda89] shadow-[0_0_9px_#ffbd49]"
+            style={{
+              left: spark.left,
+              top: spark.top,
+              animationDelay: spark.delay,
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="relative mx-auto flex w-full max-w-[1440px] flex-col justify-center px-5 pt-2 pb-10 [transform-style:preserve-3d] sm:px-[clamp(1.25rem,5vw,5.4rem)] sm:pt-4 sm:pb-16 lg:h-[840px] lg:pt-28 lg:pb-24">
         <div key={slide.id} className="max-w-[680px] [transform-style:preserve-3d]">
-          <Eyebrow className="animate-atlas-pop tracking-[3.5px] text-gold">
-            {slide.eyebrow}
-          </Eyebrow>
+          {/* Wrapper hides eyebrow cleanly on small screens without conflicting with Eyebrow's inline-flex */}
+          <div className="hidden lg:block">
+            <Eyebrow className="animate-atlas-pop text-[11px] tracking-[2.4px] text-gold sm:text-[12px] sm:tracking-[3.5px]">
+              {slide.eyebrow}
+            </Eyebrow>
+          </div>
           <h1
-            className="animate-atlas-pop my-7 font-serif text-[clamp(3.3rem,8.2vw,118px)] leading-[0.92] tracking-[clamp(-2px,-0.35vw,-5px)] text-cream-light [text-shadow:1px_3px_0_#200e063d,0_12px_25px_#06121845]"
+            className="animate-atlas-pop mt-0 mb-4 font-serif text-[clamp(2.8rem,12vw,58px)] leading-[0.94] tracking-[-1.6px] text-cream-light [text-shadow:1px_3px_0_#200e063d,0_12px_25px_#06121845] sm:mb-6 sm:text-[clamp(3.6rem,8.4vw,118px)] sm:leading-[0.92] sm:tracking-[clamp(-2px,-0.35vw,-5px)] lg:my-7"
             style={{ animationDelay: '120ms' }}
           >
             {slide.titleLine}
@@ -59,43 +67,27 @@ export function HeroSection() {
             <i className="text-[0.92em] text-gold">{slide.titleAccent}</i>
           </h1>
           <p
-            className="animate-atlas-pop mb-9 max-w-[490px] text-lg text-[#f3ebda] sm:text-[19px]"
+            className="animate-atlas-pop mb-6 max-w-[490px] text-[15px] leading-[1.55] text-[#e8e3d6] sm:mb-8 sm:text-[18px] lg:mb-9 lg:text-[19px]"
             style={{ animationDelay: '220ms' }}
           >
             {slide.description}
           </p>
+
+          {/* Clean full-width stacked pill CTAs on small phones, inline on larger screens */}
           <div
-            className="animate-atlas-pop flex flex-wrap items-center gap-4 sm:gap-5"
+            className="animate-atlas-pop flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5"
             style={{ animationDelay: '320ms' }}
           >
-            <ButtonLink to={ROUTES.walks} variant="gold">
+            <ButtonLink to={ROUTES.walks} variant="gold" size="responsive" className="w-full sm:w-auto">
               Explore walks
               <ArrowRightIcon />
             </ButtonLink>
-            <ButtonLink to={ROUTES.tours} variant="glass">
+            <ButtonLink to={ROUTES.tours} variant="glass" size="responsive" className="w-full sm:w-auto">
               Discover tours
               <ArrowRightIcon />
             </ButtonLink>
           </div>
         </div>
-
-        <button
-          type="button"
-          onClick={nextSlide}
-          aria-label={`Next featured scene: currently ${slide.place}`}
-          className="mt-10 inline-flex w-fit cursor-pointer items-center gap-[18px] border-0 bg-transparent p-0 font-sans text-[12px] tracking-[3px] text-[#f7deab] transition-colors hover:text-white lg:absolute lg:right-[6%] lg:bottom-[112px] lg:mt-0"
-        >
-          <b className="font-serif text-[40px] leading-none font-normal italic">
-            {slide.index}
-          </b>
-          <span
-            aria-hidden="true"
-            className="h-px w-[95px] bg-[linear-gradient(90deg,#ffd794_33%,#fff6_33%)]"
-          />
-          <span>
-            03　 /　 {slide.place}　 ✦
-          </span>
-        </button>
       </div>
     </section>
   )

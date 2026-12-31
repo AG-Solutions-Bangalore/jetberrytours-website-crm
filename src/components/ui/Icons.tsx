@@ -106,36 +106,3 @@ export function MenuIcon({ size = 22, className, ...props }: IconProps) {
     </svg>
   )
 }
-
-export function PauseIcon({ size = 15, className, ...props }: IconProps) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      className={className}
-      {...props}
-    >
-      <rect x="6" y="4" width="4" height="16" rx="1" />
-      <rect x="14" y="4" width="4" height="16" rx="1" />
-    </svg>
-  )
-}
-
-export function PlayIcon({ size = 15, className, ...props }: IconProps) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      className={className}
-      {...props}
-    >
-      <path d="M7 4.5L19 12L7 19.5V4.5Z" />
-    </svg>
-  )
-}

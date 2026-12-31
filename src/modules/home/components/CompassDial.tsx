@@ -537,38 +537,38 @@ export function CompassDial() {
   return (
     <section
       aria-labelledby="compass-heading"
-      className="relative overflow-hidden bg-[radial-gradient(ellipse_at_center,#335f51,#062423_70%)] pt-[72px] pb-16 text-center text-[#fef4da] lg:min-h-[880px] lg:pb-12"
+      className="relative overflow-hidden bg-[radial-gradient(ellipse_at_center,#335f51,#062423_70%)] pt-14 pb-14 text-center text-[#fef4da] sm:pt-[72px] sm:pb-16 lg:pb-14"
     >
       <div
         aria-hidden="true"
         className="animate-atlas-bg-breathe pointer-events-none absolute inset-0 origin-[50%_71%] bg-[repeating-radial-gradient(ellipse_at_50%_71%,transparent_0_29px,#b4a6721a_30px_31px)]"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-[clamp(1.25rem,6vw,5.4rem)] lg:min-h-[760px]">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-[clamp(1rem,5vw,5.4rem)]">
         <div className="font-sans text-[12px] font-bold uppercase tracking-[2.1px] text-gold">
           Choose your pace
         </div>
         <h2
           id="compass-heading"
-          className="mt-4 mb-6 font-serif text-[clamp(2.8rem,5.5vw,80px)] leading-[0.98] tracking-[-2px] text-[#fef4da]"
+          className="mt-4 mb-4 font-serif text-[clamp(2.4rem,5.5vw,80px)] leading-[0.98] tracking-[-1.5px] text-[#fef4da] sm:mb-6 sm:tracking-[-2px]"
         >
           Where will you <i className="text-gold">turn?</i>
         </h2>
 
-        <div className="relative mt-6 grid grid-cols-1 items-center gap-10 lg:mt-0 lg:block">
-          <div className="order-2 text-left lg:absolute lg:top-[155px] lg:left-0 lg:w-[310px]">
-            <div className="font-sans text-[12px] font-bold uppercase tracking-[2.1px] text-gold">
+        <div className="mt-4 grid grid-cols-2 items-center gap-4 sm:gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(460px,560px)_minmax(0,1fr)] xl:gap-6">
+          <div className="order-2 text-center sm:col-span-1 sm:text-left xl:order-1">
+            <div className="font-sans text-[10.5px] font-bold uppercase tracking-[1.8px] text-gold sm:text-[12px] sm:tracking-[2.1px]">
               01　 /　 ON FOOT
             </div>
-            <h3 className="my-4 font-serif text-[clamp(2.4rem,4vw,55px)] leading-[1.05] tracking-[-1px] text-[#fef4da]">
+            <h3 className="my-2 font-serif text-[30px] leading-[1.05] tracking-[-0.8px] text-[#fef4da] sm:my-4 sm:text-[clamp(2.2rem,4vw,55px)] sm:tracking-[-1px]">
               Walks
             </h3>
-            <p className="mb-7 max-w-[310px] text-[#e4e5d8]">
+            <p className="mb-7 hidden max-w-[310px] text-[#e4e5d8] sm:block">
               A few hours in the company of a local guide. Follow the scent of jasmine through
               Bengaluru.
             </p>
-            <ButtonLink to={ROUTES.walks} variant="gold">
-              Find a walk　 ↗
+            <ButtonLink to={ROUTES.walks} variant="gold" size="responsive" className="w-full sm:w-auto">
+              Find a walk ↗
             </ButtonLink>
           </div>
 
@@ -576,28 +576,28 @@ export function CompassDial() {
             ref={containerRef}
             role="img"
             aria-label="Interactive 3D antique brass compass — move to glint, drag to spin, double-click to reset North, or enable your real location"
-            className="order-1 mx-auto aspect-[660/535] w-full max-w-[660px] cursor-grab touch-none [filter:drop-shadow(0_35px_24px_#010606b0)] active:cursor-grabbing lg:absolute lg:top-[12px] lg:left-1/2 lg:w-[660px] lg:-translate-x-1/2"
+            className="order-1 col-span-2 mx-auto aspect-[660/535] w-full max-w-[360px] cursor-grab touch-none [filter:drop-shadow(0_35px_24px_#010606b0)] active:cursor-grabbing sm:max-w-[540px] xl:order-2 xl:col-span-1 xl:max-w-[600px]"
           />
 
-          <div className="order-3 text-left lg:absolute lg:top-[155px] lg:right-0 lg:w-[310px] lg:text-right">
-            <div className="font-sans text-[12px] font-bold uppercase tracking-[2.1px] text-gold">
+          <div className="order-3 text-center sm:col-span-1 sm:text-right xl:order-3">
+            <div className="font-sans text-[10.5px] font-bold uppercase tracking-[1.8px] text-gold sm:text-[12px] sm:tracking-[2.1px]">
               02　 /　 BY ROAD
             </div>
-            <h3 className="my-4 font-serif text-[clamp(2.4rem,4vw,55px)] leading-[1.05] tracking-[-1px] text-[#fef4da]">
+            <h3 className="my-2 font-serif text-[30px] leading-[1.05] tracking-[-0.8px] text-[#fef4da] sm:my-4 sm:text-[clamp(2.2rem,4vw,55px)] sm:tracking-[-1px]">
               Tours
             </h3>
-            <p className="mb-7 max-w-[310px] text-[#e4e5d8] lg:ml-auto">
+            <p className="mb-7 hidden max-w-[310px] text-[#e4e5d8] sm:ml-auto sm:block">
               A full day or a long weekend. Travel from royal courtyards to the coffee hills of
               Coorg.
             </p>
-            <ButtonLink to={ROUTES.tours} variant="gold" className="lg:ml-auto">
-              Find a tour　 ↗
+            <ButtonLink to={ROUTES.tours} variant="gold" size="responsive" className="w-full sm:ml-auto sm:w-auto">
+              Find a tour ↗
             </ButtonLink>
           </div>
         </div>
 
-        {/* Real-location compass controls */}
-        <div className="mt-10 flex flex-col items-center gap-3 lg:absolute lg:bottom-[8px] lg:left-0 lg:mt-0 lg:w-full">
+        {/* Real-location compass controls in normal flow — never overlaps the compass */}
+        <div className="mt-8 flex flex-col items-center gap-3 sm:mt-10">
           {!liveActive ? (
             <>
               <button
@@ -623,13 +623,13 @@ export function CompassDial() {
                 </svg>
                 <span>{loadingLoc ? 'Locating…' : 'Use my location'}</span>
               </button>
-              <div className="font-sans text-[11px] font-bold uppercase tracking-[2.1px] text-gold/80">
+              <div className="hidden font-sans text-[11px] font-bold uppercase tracking-[2.1px] text-gold/80 sm:block">
                 Drag to spin　 ·　 Double-click to reset North
               </div>
             </>
           ) : (
             <div className="flex flex-col items-center gap-2.5">
-              <div className="flex flex-wrap items-center justify-center gap-1.5">
+              <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5">
                 {TARGET_PLACES.map((place) => {
                   const active = place.id === targetId
                   return (
@@ -637,7 +637,7 @@ export function CompassDial() {
                       key={place.id}
                       type="button"
                       onClick={() => setTargetId(place.id)}
-                      className={`cursor-pointer rounded-full px-3.5 py-1.5 font-sans text-[11px] font-bold uppercase tracking-[1.6px] transition-all duration-300 ${
+                      className={`cursor-pointer rounded-full px-2.5 py-1 font-sans text-[10px] font-bold uppercase tracking-[1.2px] transition-all duration-300 sm:px-3.5 sm:py-1.5 sm:text-[11px] sm:tracking-[1.6px] ${
                         active
                           ? 'bg-[linear-gradient(155deg,#ffedbd,#edb567)] text-[#312214] motion-safe:hover:-translate-y-0.5'
                           : 'border border-gold/40 bg-transparent text-cream-light hover:border-terracotta-hover hover:bg-terracotta-hover hover:text-white'
@@ -650,7 +650,7 @@ export function CompassDial() {
                 <button
                   type="button"
                   onClick={stopRealCompass}
-                  className="cursor-pointer rounded-full border border-white/30 bg-transparent px-3.5 py-1.5 font-sans text-[11px] font-bold uppercase tracking-[1.6px] text-cream-light/85 transition-colors hover:border-terracotta-hover hover:bg-terracotta-hover hover:text-white"
+                  className="cursor-pointer rounded-full border border-white/30 bg-transparent px-2.5 py-1 font-sans text-[10px] font-bold uppercase tracking-[1.2px] text-cream-light/85 transition-colors hover:border-terracotta-hover hover:bg-terracotta-hover hover:text-white sm:px-3.5 sm:py-1.5 sm:text-[11px] sm:tracking-[1.6px]"
                 >
                   Stop
                 </button>

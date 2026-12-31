@@ -79,7 +79,9 @@ export function Header({ variant = 'solid' }: HeaderProps) {
     try {
       if (!dropdown.matches(':popover-open')) {
         hoverPreviewRef.current = true
-        dropdown.showPopover({ source: triggerRef.current ?? undefined })
+        ;(dropdown as unknown as { showPopover: (options?: { source?: HTMLElement }) => void }).showPopover({
+          source: triggerRef.current ?? undefined,
+        })
       }
     } catch {
       // Ignore if showPopover is unavailable
@@ -113,22 +115,22 @@ export function Header({ variant = 'solid' }: HeaderProps) {
 
   return (
     <header className={headerClasses}>
-      <div className="mx-auto flex min-h-24 w-full max-w-[1440px] items-center justify-between gap-5 px-[clamp(1.25rem,6vw,5.4rem)]">
+      <div className="mx-auto flex min-h-[72px] w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:min-h-24 sm:gap-5 sm:px-[clamp(1.25rem,5vw,5.4rem)]">
         <Link
           to={ROUTES.home}
-          className="inline-flex shrink-0 items-center gap-[10px] text-inherit no-underline"
+          className="inline-flex min-w-0 shrink items-center gap-2 text-inherit no-underline sm:gap-[10px]"
           aria-label={`${COMPANY.brandName} ${COMPANY.tagline} — Home`}
         >
-          <BrandMark size={53} className="h-[44px] w-[44px] sm:h-[53px] sm:w-[53px]" />
-          <div className="font-serif text-[25px] leading-none font-bold tracking-[-1px] sm:text-[29px]">
+          <BrandMark size={53} className="h-[36px] w-[36px] shrink-0 sm:h-[53px] sm:w-[53px]" />
+          <div className="truncate font-serif text-[21px] leading-none font-bold tracking-[-0.6px] sm:text-[29px] sm:tracking-[-1px]">
             {COMPANY.brandName}
-            <small className="mt-1 block font-sans text-[10px] font-bold tracking-[3.8px]">
+            <small className="mt-1 block font-sans text-[8.5px] font-bold tracking-[2.4px] sm:text-[10px] sm:tracking-[3.8px]">
               {COMPANY.tagline}
             </small>
           </div>
         </Link>
 
-        <nav aria-label="Primary" className="hidden shrink-0 items-center gap-[34px] lg:flex">
+        <nav aria-label="Primary" className="hidden shrink-0 items-center gap-7 xl:flex 2xl:gap-[34px]">
           {COMPANY.nav.map((item) =>
             item.children ? (
               <div
@@ -195,33 +197,40 @@ export function Header({ variant = 'solid' }: HeaderProps) {
           )}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-4 sm:gap-5">
+        <div className="flex shrink-0 items-center gap-2.5 sm:gap-4">
           <Link
             to={ROUTES.search}
             aria-label="Search experiences"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-inherit transition-colors hover:text-[#c78436]"
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 motion-safe:hover:scale-105 hover:border-gold xl:border-transparent xl:bg-transparent xl:shadow-none xl:backdrop-blur-none xl:hover:border-transparent xl:hover:text-[#c78436] ${
+              isOverlay
+                ? 'border-gold/50 bg-[#061f1e]/85 text-[#fff8e7] shadow-[0_6px_18px_#020c0b99]'
+                : 'border-[#647e7545] bg-cream-soft/90 text-body-ink shadow-sm'
+            }`}
           >
-            <SearchIcon size={21} />
+            <SearchIcon size={19} className="xl:h-[21px] xl:w-[21px]" />
           </Link>
 
-          <ButtonLink
-            to={ROUTES.booking}
-            variant={isOverlay ? 'gold' : 'primary'}
-            className="hidden sm:inline-flex"
-          >
-            Book now
-            <ArrowRightIcon />
-          </ButtonLink>
+          {/* Wrapper avoids Tailwind utility collision between `hidden` and ButtonLink's internal `inline-flex` */}
+          <div className="hidden xl:block">
+            <ButtonLink to={ROUTES.booking} variant={isOverlay ? 'gold' : 'primary'}>
+              Book now
+              <ArrowRightIcon />
+            </ButtonLink>
+          </div>
 
           <button
             type="button"
-            className="site-menu-btn inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-current/40 bg-transparent px-4 font-sans text-sm font-bold text-inherit transition-all duration-300 hover:border-terracotta-hover hover:bg-terracotta-hover hover:text-white lg:hidden"
+            aria-label="Open menu"
+            className={`site-menu-btn inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 motion-safe:hover:scale-105 hover:border-gold xl:hidden ${
+              isOverlay
+                ? 'border-gold/50 bg-[#061f1e]/85 text-[#fff8e7] shadow-[0_6px_18px_#020c0b99]'
+                : 'border-[#647e7545] bg-cream-soft/90 text-body-ink shadow-sm'
+            }`}
             popoverTarget={menuId}
             popoverTargetAction="toggle"
             aria-controls={menuId}
           >
-            <MenuIcon size={18} />
-            <span>Menu</span>
+            <MenuIcon size={19} />
           </button>
         </div>
       </div>

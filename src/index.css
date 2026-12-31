@@ -265,10 +265,6 @@ details.atlas-details:not([open])::details-content {
     will-change: transform, opacity;
   }
 
-  [data-paused="true"] .animate-atlas-marquee {
-    animation-play-state: paused;
-  }
-
   .is-pending {
     opacity: 0;
   }
