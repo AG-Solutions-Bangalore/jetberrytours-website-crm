@@ -16,11 +16,20 @@ export function useCardTilt() {
     const rect = el.getBoundingClientRect()
     const x = (event.clientX - rect.left) / rect.width - 0.5
     const y = (event.clientY - rect.top) / rect.height - 0.5
+    el.style.transition = 'transform 120ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 350ms ease'
     el.style.transform = `perspective(1100px) translateZ(50px) rotateX(${-14 * y}deg) rotateY(${16 * x}deg)`
   }
 
   const onPointerLeave = (event: ReactPointerEvent<HTMLElement>) => {
-    event.currentTarget.style.removeProperty('transform')
+    const el = event.currentTarget
+    if (prefersReducedMotion()) {
+      el.style.removeProperty('transition')
+      el.style.removeProperty('transform')
+      return
+    }
+    // Spring overshoot back to resting 3D angle on exit
+    el.style.transition = 'transform 720ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 500ms ease'
+    el.style.removeProperty('transform')
   }
 
   return { onPointerMove, onPointerLeave }
