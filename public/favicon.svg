@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 60 60" fill="none">
+  <rect x="-30" y="-30" width="60" height="60" rx="14" fill="#092a28" />
+  <g stroke="#ffd794" stroke-width="1.9" stroke-linecap="round">
+    <path d="M0 -15V-25" transform="rotate(-90)" />
+    <path d="M0 -15V-20" transform="rotate(-72)" />
+    <path d="M0 -15V-25" transform="rotate(-54)" />
+    <path d="M0 -15V-20" transform="rotate(-36)" />
+    <path d="M0 -15V-25" transform="rotate(-18)" />
+    <path d="M0 -15V-26" />
+    <path d="M0 -15V-25" transform="rotate(18)" />
+    <path d="M0 -15V-20" transform="rotate(36)" />
+    <path d="M0 -15V-25" transform="rotate(54)" />
+    <path d="M0 -15V-20" transform="rotate(72)" />
+    <path d="M0 -15V-25" transform="rotate(90)" />
+    <path d="M-12 0A12 12 0 0 1 12 0M-23 5Q-11.5 1 0 5T23 5M-18 11.5Q-9 7.5 0 11.5T18 11.5M-12 17.5Q-6 14 0 17.5T12 17.5" />
+  </g>
+</svg>

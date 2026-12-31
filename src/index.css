@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #062a28;
+  --color-forest: #092a28;
+  --color-forest-mid: #103a32;
+  --color-forest-soft: #285148;
+  --color-forest-edge: #071c1d;
+  --color-gold: #ffd794;
+  --color-gold-warm: #e6bf80;
+  --color-gold-brass: #d1b88b;
+  --color-gold-deep: #83582d;
+  --color-cream: #f6f1e6;
+  --color-cream-soft: #fffcf3;
+  --color-cream-light: #f7f2e6;
+  --color-cream-border: #fff6e2;
+  --color-parchment: #efe8d9;
+  --color-sand: #ddc7a6;
+  --color-terracotta: #97502b;
+  --color-terracotta-hover: #b84a27;
+  --color-body-ink: #183833;
+  --color-muted-ink: #52655c;
+  --color-muted-sub: #62736b;
+
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+
+  --shadow-atlas: 0 34px 42px -18px #00171466, 0 6px 14px #041a1717;
+  --shadow-btn: inset 0 1px #ffffff66, 0 4px 0 #09261f, 0 13px 22px #07191528;
+  --shadow-btn-gold: inset 0 2px #fff7c9, 0 4px 0 #a26633, 0 13px 24px #100b0545;
+  --shadow-arch: 0 9px 0 #83582d, 0 36px 33px -11px #33221088;
+  --shadow-ticket: 12px 14px 0 -7px #c69a59, 25px 30px 0 -15px #153733, 0 44px 60px -10px #20170580;
+  --shadow-paper-stack: 5px 6px #e0d5be, 11px 12px #f9f2e8, 16px 18px #aa8b61, 0 34px 42px -18px #00171466;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    background-color: var(--color-forest-edge);
+    color: var(--color-body-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.55;
+    font-size-adjust: from-font;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  blockquote {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size-adjust: from-font;
+  }
+
+  :is(button, a, select, input, textarea, summary):focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+/* Minimal CSS primitives that Tailwind utilities cannot express directly */
+.atlas-sprite-box {
+  container-type: size;
+  isolation: isolate;
+}
+
+.atlas-sprite {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(206cqw, 309cqh);
+  height: max(137.34cqw, 206cqh);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  z-index: 0;
+  transform-origin: 0 0;
+  transition: scale 1s ease;
+}
+
+.group:hover .atlas-sprite,
+.atlas-sprite-box:hover > .atlas-sprite {
+  scale: 1.055;
+}
+
+/* Native Popover & Anchor Positioning */
+.site-menu-btn {
+  anchor-name: --atlas-menu-btn;
+}
+
+.site-menu-popover {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 5.5rem;
+  inset-block-start: anchor(--atlas-menu-btn bottom);
+  inset-inline-end: 1.25rem;
+}
+
+.site-menu-popover:is(:popover-open, .\:popover-open) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.dest-dropdown {
+  position: fixed;
+  inset: auto;
+}
+
+.dest-dropdown:is(:popover-open, .\:popover-open) {
+  display: grid;
+  gap: 0.2rem;
+}
+
+@supports (position-area: block-end) {
+  .dest-dropdown {
+    position: absolute;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline;
+    height: auto;
+  }
+}
+
+.dest-dropdown::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 100%;
+  block-size: 0.5rem;
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+/* Native <details> accordion animation */
+details.atlas-details summary::-webkit-details-marker {
+  display: none;
+}
+
+details.atlas-details[open] .faq-plus {
+  rotate: 45deg;
+}
+
+details.atlas-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.atlas-details:not([open])::details-content {
+  block-size: 0;
+}
+
+/* Motion keyframes */
+@keyframes atlas-zoom {
+  from {
+    scale: 1.09;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes atlas-pop {
+  from {
+    opacity: 0;
+    transform: perspective(1300px) translateY(52px) rotateX(-16deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1300px) translateY(0) rotateX(0deg);
+  }
+}
+
+@keyframes atlas-spark {
+  0% {
+    opacity: 0;
+    transform: translateY(75px);
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(24px, -70px);
+  }
+}
+
+@keyframes atlas-fade-up {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes atlas-slide {
+  to {
+    transform: translateX(-33.3333%);
+  }
+}
+
+@keyframes atlas-bg-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes atlas-glow-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-atlas-zoom {
+    animation: atlas-zoom 9s ease-out both;
+  }
+
+  .animate-atlas-pop {
+    transform-origin: center bottom;
+    animation: atlas-pop 0.92s cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity;
+  }
+
+  .animate-atlas-fade-up {
+    animation: atlas-fade-up 0.85s both;
+  }
+
+  .animate-atlas-spark {
+    display: block !important;
+    animation: atlas-spark 7s infinite;
+  }
+
+  .animate-atlas-marquee {
+    animation: atlas-slide 25s linear infinite;
+  }
+
+  .animate-atlas-bg-breathe {
+    animation: atlas-bg-breathe 14s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .animate-atlas-glow-breathe {
+    animation: atlas-glow-breathe 10s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .is-pending {
+    opacity: 0;
+  }
+
+  .is-visible {
+    animation: atlas-fade-up 0.8s both;
+  }
+
+  details.atlas-details::details-content {
+    transition:
+      block-size 0.3s ease-in-out,
+      content-visibility 0.3s ease-in-out,
+      display 0.3s ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
