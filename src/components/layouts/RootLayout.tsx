@@ -61,9 +61,14 @@ export function RootLayout() {
   }
 
   return (
-    <div className="relative flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-cream bg-[radial-gradient(ellipse_at_top_right,#e0c79e45,transparent_50%),repeating-radial-gradient(ellipse_at_110%_20%,#987b4810_0_1px,transparent_1px_21px)] [perspective:2200px] isolate">
+    <div className="relative flex min-h-screen w-full max-w-full flex-col overflow-clip bg-cream [perspective:2200px] isolate">
+      {/* Animate the existing cream top-right glow & repeating contour rings */}
+      <div
+        aria-hidden="true"
+        className="animate-atlas-bg-breathe pointer-events-none absolute inset-0 z-0 origin-top-right bg-[radial-gradient(ellipse_at_top_right,#e0c79e45,transparent_50%),repeating-radial-gradient(ellipse_at_110%_20%,#987b4810_0_1px,transparent_1px_21px)]"
+      />
       <Header variant={useOverlay ? 'overlay' : 'solid'} />
-      <main className="flex-1">
+      <main className="relative z-10 flex-1">
         <Outlet />
       </main>
       <Footer onScrollToTop={handleScrollToTop} />

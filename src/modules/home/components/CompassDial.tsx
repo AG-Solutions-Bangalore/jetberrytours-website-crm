@@ -236,9 +236,15 @@ export function CompassDial() {
   return (
     <section
       aria-labelledby="compass-heading"
-      className="relative overflow-hidden bg-[repeating-radial-gradient(ellipse_at_50%_71%,transparent_0_29px,#b4a6721a_30px_31px),radial-gradient(ellipse_at_center,#335f51,#062423_70%)] pt-[72px] pb-16 text-center text-[#fef4da] lg:min-h-[820px] lg:pb-0"
+      className="relative overflow-hidden bg-[radial-gradient(ellipse_at_center,#335f51,#062423_70%)] pt-[72px] pb-16 text-center text-[#fef4da] lg:min-h-[820px] lg:pb-0"
     >
-      <div className="relative mx-auto w-full max-w-[1440px] px-[clamp(1.25rem,6vw,5.4rem)] lg:min-h-[748px]">
+      {/* Animate the existing repeating compass ripple rings */}
+      <div
+        aria-hidden="true"
+        className="animate-atlas-bg-breathe pointer-events-none absolute inset-0 origin-[50%_71%] bg-[repeating-radial-gradient(ellipse_at_50%_71%,transparent_0_29px,#b4a6721a_30px_31px)]"
+      />
+
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-[clamp(1.25rem,6vw,5.4rem)] lg:min-h-[748px]">
         <div className="font-sans text-[12px] font-bold uppercase tracking-[2.1px] text-gold">
           Choose your pace
         </div>

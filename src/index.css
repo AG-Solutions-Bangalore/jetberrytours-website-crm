@@ -168,11 +168,11 @@ details.atlas-details:not([open])::details-content {
 @keyframes atlas-pop {
   from {
     opacity: 0;
-    transform: translateY(52px) rotateX(-16deg);
+    transform: perspective(1300px) translateY(52px) rotateX(-16deg);
   }
   to {
     opacity: 1;
-    transform: none;
+    transform: perspective(1300px) translateY(0) rotateX(0deg);
   }
 }
 
@@ -207,13 +207,39 @@ details.atlas-details:not([open])::details-content {
   }
 }
 
+@keyframes atlas-bg-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes atlas-glow-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .animate-atlas-zoom {
     animation: atlas-zoom 9s ease-out both;
   }
 
   .animate-atlas-pop {
-    animation: atlas-pop 0.92s both;
+    transform-origin: center bottom;
+    animation: atlas-pop 0.92s cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity;
   }
 
   .animate-atlas-fade-up {
@@ -227,6 +253,16 @@ details.atlas-details:not([open])::details-content {
 
   .animate-atlas-marquee {
     animation: atlas-slide 25s linear infinite;
+  }
+
+  .animate-atlas-bg-breathe {
+    animation: atlas-bg-breathe 14s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .animate-atlas-glow-breathe {
+    animation: atlas-glow-breathe 10s ease-in-out infinite;
+    will-change: transform, opacity;
   }
 
   [data-paused="true"] .animate-atlas-marquee {

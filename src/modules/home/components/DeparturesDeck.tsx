@@ -18,9 +18,14 @@ export function DeparturesDeck() {
   return (
     <section
       aria-labelledby="departures-heading"
-      className="overflow-hidden bg-[radial-gradient(ellipse_at_50%_80%,#c3a37666,transparent_61%)] pt-[108px] pb-[125px]"
+      className="relative overflow-hidden pt-[108px] pb-[125px]"
     >
-      <div className="mx-auto w-full max-w-[1440px] px-[clamp(1.25rem,6vw,5.4rem)]">
+      {/* Animate the existing warm ambient glow behind the 3D card deck */}
+      <div
+        aria-hidden="true"
+        className="animate-atlas-glow-breathe pointer-events-none absolute inset-0 origin-[50%_80%] bg-[radial-gradient(ellipse_at_50%_80%,#c3a37666,transparent_61%)]"
+      />
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-[clamp(1.25rem,6vw,5.4rem)]">
         <Eyebrow>Next departures</Eyebrow>
 
         <div className="mt-4 flex flex-wrap items-end justify-between gap-5">

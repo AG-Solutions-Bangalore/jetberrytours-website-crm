@@ -45,20 +45,29 @@ export function HeroSection() {
         />
       ))}
 
-      <div className="relative mx-auto flex min-h-[760px] w-full max-w-[1440px] flex-col justify-center px-[clamp(1.25rem,6vw,5.4rem)] pt-32 pb-28 lg:h-[840px] lg:pt-28 lg:pb-24">
-        <div key={slide.id} className="max-w-[680px]">
+      <div className="relative mx-auto flex min-h-[760px] w-full max-w-[1440px] flex-col justify-center px-[clamp(1.25rem,6vw,5.4rem)] pt-32 pb-28 [transform-style:preserve-3d] lg:h-[840px] lg:pt-28 lg:pb-24">
+        <div key={slide.id} className="max-w-[680px] [transform-style:preserve-3d]">
           <Eyebrow className="animate-atlas-pop tracking-[3.5px] text-gold">
             {slide.eyebrow}
           </Eyebrow>
-          <h1 className="animate-atlas-pop my-7 font-serif text-[clamp(3.3rem,8.2vw,118px)] leading-[0.92] tracking-[clamp(-2px,-0.35vw,-5px)] text-cream-light [animation-delay:120ms] [text-shadow:1px_3px_0_#200e063d,0_12px_25px_#06121845]">
+          <h1
+            className="animate-atlas-pop my-7 font-serif text-[clamp(3.3rem,8.2vw,118px)] leading-[0.92] tracking-[clamp(-2px,-0.35vw,-5px)] text-cream-light [text-shadow:1px_3px_0_#200e063d,0_12px_25px_#06121845]"
+            style={{ animationDelay: '120ms' }}
+          >
             {slide.titleLine}
             <br />
             <i className="text-[0.92em] text-gold">{slide.titleAccent}</i>
           </h1>
-          <p className="animate-atlas-pop mb-9 max-w-[490px] text-lg text-[#f3ebda] [animation-delay:220ms] sm:text-[19px]">
+          <p
+            className="animate-atlas-pop mb-9 max-w-[490px] text-lg text-[#f3ebda] sm:text-[19px]"
+            style={{ animationDelay: '220ms' }}
+          >
             {slide.description}
           </p>
-          <div className="animate-atlas-pop flex flex-wrap items-center gap-4 [animation-delay:320ms] sm:gap-5">
+          <div
+            className="animate-atlas-pop flex flex-wrap items-center gap-4 sm:gap-5"
+            style={{ animationDelay: '320ms' }}
+          >
             <ButtonLink to={ROUTES.walks} variant="gold">
               Explore walks
               <ArrowRightIcon />

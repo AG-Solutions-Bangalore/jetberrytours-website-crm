@@ -17,7 +17,7 @@ export function Footer({ onScrollToTop }: FooterProps) {
   }
 
   return (
-    <footer className="border-t border-white/20 bg-forest bg-[radial-gradient(ellipse_at_90%_0,#285148,transparent_60%)] py-[47px] text-[15px] text-white">
+    <footer className="relative z-10 border-t border-white/20 bg-forest bg-[radial-gradient(ellipse_at_90%_0,#285148,transparent_60%)] py-[47px] text-[15px] text-white">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col items-start justify-between gap-8 px-[clamp(1.25rem,6vw,5.4rem)] lg:flex-row lg:items-center lg:gap-5">
         <Link
           to={ROUTES.home}
